@@ -13,6 +13,7 @@ import {
   Sel,
   selectLines,
 } from './src/logic.ts';
+import { t } from './src/i18n.ts';
 import { addCursors, keepMain, pickMain, selectAll, selectNext, Selections, skipOccurrence } from './src/cursors.ts';
 
 type Command = (doc: Doc, sels: Sel[]) => Edit;
@@ -27,18 +28,18 @@ interface Spec {
 const rewrite = (how: LineTransform): Command => (doc, sels) => rewriteLines(doc, sels, how);
 
 const SPECS: Spec[] = [
-  { id: 'duplicate-down', name: 'Duplicate line or selection down', icon: 'copy-plus', run: (d, s) => duplicateLines(d, s, 'down') },
-  { id: 'duplicate-up', name: 'Duplicate line or selection up', icon: 'copy-plus', run: (d, s) => duplicateLines(d, s, 'up') },
-  { id: 'blank-below', name: 'Insert blank line below', icon: 'corner-down-left', run: (d, s) => insertBlankLine(d, s, 'below') },
-  { id: 'blank-above', name: 'Insert blank line above', icon: 'corner-up-left', run: (d, s) => insertBlankLine(d, s, 'above') },
-  { id: 'select-line', name: 'Select line (repeat to extend)', icon: 'text-select', run: selectLines },
-  { id: 'join-lines', name: 'Join lines', icon: 'merge', run: joinLines },
-  { id: 'sort-asc', name: 'Sort selected lines (A to Z)', icon: 'arrow-down-narrow-wide', run: rewrite('sort-asc') },
-  { id: 'sort-desc', name: 'Sort selected lines (Z to A)', icon: 'arrow-up-wide-narrow', run: rewrite('sort-desc') },
-  { id: 'reverse-lines', name: 'Reverse selected lines', icon: 'arrow-up-down', run: rewrite('reverse') },
-  { id: 'unique-lines', name: 'Remove duplicate lines in selection', icon: 'list-minus', run: rewrite('unique') },
-  { id: 'delete-to-start', name: 'Delete to line start', icon: 'delete', run: (d, s) => deleteToLineEdge(d, s, 'start') },
-  { id: 'delete-to-end', name: 'Delete to line end', icon: 'eraser', run: (d, s) => deleteToLineEdge(d, s, 'end') },
+  { id: 'duplicate-down', name: t('command.duplicateDown'), icon: 'copy-plus', run: (d, s) => duplicateLines(d, s, 'down') },
+  { id: 'duplicate-up', name: t('command.duplicateUp'), icon: 'copy-plus', run: (d, s) => duplicateLines(d, s, 'up') },
+  { id: 'blank-below', name: t('command.blankBelow'), icon: 'corner-down-left', run: (d, s) => insertBlankLine(d, s, 'below') },
+  { id: 'blank-above', name: t('command.blankAbove'), icon: 'corner-up-left', run: (d, s) => insertBlankLine(d, s, 'above') },
+  { id: 'select-line', name: t('command.selectLine'), icon: 'text-select', run: selectLines },
+  { id: 'join-lines', name: t('command.joinLines'), icon: 'merge', run: joinLines },
+  { id: 'sort-asc', name: t('command.sortAsc'), icon: 'arrow-down-narrow-wide', run: rewrite('sort-asc') },
+  { id: 'sort-desc', name: t('command.sortDesc'), icon: 'arrow-up-wide-narrow', run: rewrite('sort-desc') },
+  { id: 'reverse-lines', name: t('command.reverseLines'), icon: 'arrow-up-down', run: rewrite('reverse') },
+  { id: 'unique-lines', name: t('command.uniqueLines'), icon: 'list-minus', run: rewrite('unique') },
+  { id: 'delete-to-start', name: t('command.deleteToStart'), icon: 'delete', run: (d, s) => deleteToLineEdge(d, s, 'start') },
+  { id: 'delete-to-end', name: t('command.deleteToEnd'), icon: 'eraser', run: (d, s) => deleteToLineEdge(d, s, 'end') },
 ];
 
 function selections(editor: Editor): Sel[] {
@@ -78,12 +79,12 @@ function applyToText(text: string, edit: Edit): string {
 type CursorCommand = (text: string, sels: Sel[], main: number) => Selections | null;
 
 const CURSOR_SPECS: { id: string; name: string; icon: string; run: CursorCommand }[] = [
-  { id: 'select-next', name: 'Select word or next occurrence', icon: 'text-cursor-input', run: selectNext },
-  { id: 'select-all-occurrences', name: 'Select all occurrences', icon: 'list-checks', run: selectAll },
-  { id: 'skip-occurrence', name: 'Skip this occurrence and select the next', icon: 'skip-forward', run: skipOccurrence },
-  { id: 'cursor-above', name: 'Add cursor above', icon: 'arrow-up-from-line', run: (t, s, m) => addCursors(t, s, m, 'above') },
-  { id: 'cursor-below', name: 'Add cursor below', icon: 'arrow-down-from-line', run: (t, s, m) => addCursors(t, s, m, 'below') },
-  { id: 'keep-main-cursor', name: 'Keep only the main cursor', icon: 'locate-fixed', run: (_t, s, m) => keepMain(s, m) },
+  { id: 'select-next', name: t('command.selectNext'), icon: 'text-cursor-input', run: selectNext },
+  { id: 'select-all-occurrences', name: t('command.selectAll'), icon: 'list-checks', run: selectAll },
+  { id: 'skip-occurrence', name: t('command.skip'), icon: 'skip-forward', run: skipOccurrence },
+  { id: 'cursor-above', name: t('command.cursorAbove'), icon: 'arrow-up-from-line', run: (t, s, m) => addCursors(t, s, m, 'above') },
+  { id: 'cursor-below', name: t('command.cursorBelow'), icon: 'arrow-down-from-line', run: (t, s, m) => addCursors(t, s, m, 'below') },
+  { id: 'keep-main-cursor', name: t('command.keepMain'), icon: 'locate-fixed', run: (_t, s, m) => keepMain(s, m) },
 ];
 
 /**
@@ -118,12 +119,12 @@ class GoToLineModal extends Modal {
   onOpen(): void {
     const { contentEl, editor } = this;
     const count = editor.lineCount();
-    this.setTitle('Go to line');
+    this.setTitle(t('goto.title'));
     let value = '';
     const go = () => {
       const target = parseLineTarget(value, count);
       if (!target) {
-        new Notice('Type a line number, or line:column.');
+        new Notice(t('goto.invalid'));
         return;
       }
       const ch = Math.min(target.ch, editor.getLine(target.line).length);
@@ -131,7 +132,7 @@ class GoToLineModal extends Modal {
       editor.scrollIntoView({ from: { line: target.line, ch }, to: { line: target.line, ch } }, true);
       this.close();
     };
-    new Setting(contentEl).setName(`Line number (1 to ${count}), or line:column`).addText((t) => {
+    new Setting(contentEl).setName(t('goto.label', { count })).addText((t) => {
       t.setPlaceholder('42').onChange((v) => (value = v));
       t.inputEl.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
@@ -141,7 +142,7 @@ class GoToLineModal extends Modal {
       });
       window.setTimeout(() => t.inputEl.focus(), 0);
     });
-    new Setting(contentEl).addButton((b) => b.setButtonText('Go').setCta().onClick(go));
+    new Setting(contentEl).addButton((b) => b.setButtonText(t('goto.button')).setCta().onClick(go));
   }
 
   onClose(): void {
@@ -174,7 +175,7 @@ export default class LineEditingCommandsPlugin extends Plugin {
     }
     this.addCommand({
       id: 'go-to-line',
-      name: 'Go to line number',
+      name: t('command.goToLine'),
       icon: 'arrow-down-to-line',
       editorCallback: (editor) => new GoToLineModal(this.app, editor).open(),
     });
