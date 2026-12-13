@@ -6,6 +6,8 @@ Line-level editing commands for Obsidian's editor: duplicate, join, sort, revers
 
 Obsidian already has commands to swap a line up or down, delete a paragraph and toggle lists, so this plugin only adds what is missing.
 
+**Interface languages:** English, 简体中文, 日本語, 한국어, Español, Deutsch, Français, Português (Brasil) and Русский, following Obsidian's language setting. A translation that reads wrong? [Open an issue](https://github.com/perezamadorluisenrique-gif/line-editing-commands/issues/new/choose) with the text and what it should say.
+
 ## Commands
 
 | Command | What it does |
