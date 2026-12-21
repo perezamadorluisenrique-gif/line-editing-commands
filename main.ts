@@ -1,4 +1,4 @@
-import { App, Editor, EditorChange, Modal, Notice, Plugin, Setting } from 'obsidian';
+import { App, Editor, EditorChange, Modal, Notice, Plugin, PluginSettingTab, Setting } from 'obsidian';
 
 import {
   deleteToLineEdge,
@@ -15,6 +15,7 @@ import {
 } from './src/logic.ts';
 import { t } from './src/i18n.ts';
 import { addCursors, keepMain, pickMain, selectAll, selectNext, Selections, skipOccurrence } from './src/cursors.ts';
+import { renderMore } from './src/more-link.ts';
 
 type Command = (doc: Doc, sels: Sel[]) => Edit;
 
@@ -150,8 +151,17 @@ class GoToLineModal extends Modal {
   }
 }
 
+/** Settings tab: only the "More plugins" block, since this plugin has no options. */
+class MoreSettingTab extends PluginSettingTab {
+  display(): void {
+    this.containerEl.empty();
+    renderMore(this.containerEl, (el) => new Setting(el));
+  }
+}
+
 export default class LineEditingCommandsPlugin extends Plugin {
   onload() {
+    this.addSettingTab(new MoreSettingTab(this.app, this));
     for (const spec of SPECS) {
       this.addCommand({
         id: spec.id,
