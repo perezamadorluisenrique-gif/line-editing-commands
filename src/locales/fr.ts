@@ -25,6 +25,9 @@ const fr: Messages = {
   'goto.label': 'Numéro de ligne (de 1 à {count}) ou ligne:colonne',
   'goto.invalid': 'Saisissez un numéro de ligne, ou ligne:colonne.',
   'goto.button': 'Aller',
+
+  'settings.ignoreCase.name': 'Ignorer la casse',
+  'settings.ignoreCase.desc': 'Si cette option est activée, « Sélectionner le mot ou l’occurrence suivante », « Sélectionner toutes les occurrences » et « Ignorer cette occurrence » trouvent aussi le texte écrit avec d’autres majuscules.',
 };
 
 export default fr;

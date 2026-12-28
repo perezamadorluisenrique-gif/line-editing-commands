@@ -25,6 +25,9 @@ const ja: Messages = {
   'goto.label': '行番号（1 から {count}）、または 行:列',
   'goto.invalid': '行番号、または 行:列 を入力してください。',
   'goto.button': '移動',
+
+  'settings.ignoreCase.name': '大文字と小文字を区別しない',
+  'settings.ignoreCase.desc': 'オンにすると、「単語または次の一致を選択」「すべての一致を選択」「この一致をスキップ」は大文字と小文字が異なるテキストにも一致します。',
 };
 
 export default ja;

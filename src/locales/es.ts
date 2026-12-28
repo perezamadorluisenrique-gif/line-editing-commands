@@ -25,6 +25,9 @@ const es: Messages = {
   'goto.label': 'Número de línea (de 1 a {count}) o línea:columna',
   'goto.invalid': 'Escribe un número de línea, o línea:columna.',
   'goto.button': 'Ir',
+
+  'settings.ignoreCase.name': 'Ignorar mayúsculas y minúsculas',
+  'settings.ignoreCase.desc': 'Si está activado, «Seleccionar la palabra o la siguiente coincidencia», «Seleccionar todas las coincidencias» y «Saltar esta coincidencia» también encuentran texto escrito con otras mayúsculas.',
 };
 
 export default es;

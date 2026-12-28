@@ -29,6 +29,10 @@ const en = {
   'goto.label': 'Line number (1 to {count}), or line:column',
   'goto.invalid': 'Type a line number, or line:column.',
   'goto.button': 'Go',
+
+  // Settings
+  'settings.ignoreCase.name': 'Ignore letter case',
+  'settings.ignoreCase.desc': 'When on, "Select word or next occurrence", "Select all occurrences" and "Skip this occurrence" also match text written with different capital letters.',
 } as const;
 
 export default en;

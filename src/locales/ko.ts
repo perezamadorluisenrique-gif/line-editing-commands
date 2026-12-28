@@ -25,6 +25,9 @@ const ko: Messages = {
   'goto.label': '줄 번호(1~{count}) 또는 줄:열',
   'goto.invalid': '줄 번호 또는 줄:열을 입력하세요.',
   'goto.button': '이동',
+
+  'settings.ignoreCase.name': '대소문자 구분 안 함',
+  'settings.ignoreCase.desc': '켜면 "단어 또는 다음 항목 선택", "모든 항목 선택", "이 항목 건너뛰기"가 대소문자가 다른 텍스트도 찾습니다.',
 };
 
 export default ko;
