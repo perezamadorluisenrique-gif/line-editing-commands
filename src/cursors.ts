@@ -72,31 +72,46 @@ function overlaps(sels: Sel[], from: number, to: number): boolean {
   return sels.some((s) => lo(s) < to && hi(s) > from);
 }
 
+/**
+ * `indexOf`, optionally ignoring letter case. A `iu` regex (not `toLowerCase`) keeps offsets
+ * right: lower-casing can change a string's length ("İ"), Unicode case folding cannot.
+ */
+function searcher(text: string, needle: string, ignoreCase: boolean): (from: number) => number {
+  if (!ignoreCase) return (from) => text.indexOf(needle, from);
+  const re = new RegExp(needle.replace(/[\\^$.*+?()[\]{}|]/g, '\\$&'), 'giu');
+  return (from) => {
+    re.lastIndex = from;
+    return re.exec(text)?.index ?? -1;
+  };
+}
+
 /** Next occurrence of `needle` at or after `start`, wrapping once, that does not touch any selection in `taken`. */
-export function findNextOccurrence(text: string, needle: string, start: number, taken: Sel[]): Sel | null {
+export function findNextOccurrence(text: string, needle: string, start: number, taken: Sel[], ignoreCase = false): Sel | null {
   if (!needle) return null;
+  const find = searcher(text, needle, ignoreCase);
   const first = Math.min(Math.max(start, 0), text.length);
   let at = first;
   let wrapped = false;
   for (;;) {
-    let i = text.indexOf(needle, at);
+    let i = find(at);
     if (i < 0 || (wrapped && i >= first + needle.length)) {
       if (wrapped) return null;
       wrapped = true;
       at = 0;
-      i = text.indexOf(needle, at);
+      i = find(at);
       if (i < 0 || i >= first + needle.length) return null;
     }
     if (!overlaps(taken, i, i + needle.length)) return { anchor: i, head: i + needle.length };
-    at = i + 1;
+    at = i + after(text, i).length;
   }
 }
 
 /** Every non-overlapping occurrence of `needle`, left to right. */
-export function allOccurrences(text: string, needle: string): Sel[] {
+export function allOccurrences(text: string, needle: string, ignoreCase = false): Sel[] {
   const out: Sel[] = [];
   if (!needle) return out;
-  for (let i = text.indexOf(needle); i >= 0; i = text.indexOf(needle, i + needle.length)) {
+  const find = searcher(text, needle, ignoreCase);
+  for (let i = find(0); i >= 0; i = find(i + needle.length)) {
     out.push({ anchor: i, head: i + needle.length });
   }
   return out;
@@ -109,7 +124,7 @@ const textOf = (text: string, s: Sel) => text.slice(lo(s), hi(s));
  * every cursor already has a selection, the main selection's text is searched for after
  * the main selection (wrapping) and the match becomes a new selection and the main one.
  */
-export function selectNext(text: string, sels: Sel[], main: number): Selections | null {
+export function selectNext(text: string, sels: Sel[], main: number, ignoreCase = false): Selections | null {
   if (sels.some((s) => s.anchor === s.head)) {
     let changed = false;
     const next = sels.map((s) => {
@@ -124,31 +139,31 @@ export function selectNext(text: string, sels: Sel[], main: number): Selections 
     return normalize(next, m);
   }
   const m = sels[main];
-  const hit = findNextOccurrence(text, textOf(text, m), hi(m), sels);
+  const hit = findNextOccurrence(text, textOf(text, m), hi(m), sels, ignoreCase);
   if (!hit) return null;
   return normalize([...sels, hit], hit);
 }
 
 /** "Select all occurrences" of the main selection's text, or of the word at the main cursor. */
-export function selectAll(text: string, sels: Sel[], main: number): Selections | null {
+export function selectAll(text: string, sels: Sel[], main: number, ignoreCase = false): Selections | null {
   let m = sels[main];
   if (m.anchor === m.head) {
     const w = wordAt(text, m.head);
     if (!w) return null;
     m = w;
   }
-  const hits = allOccurrences(text, textOf(text, m));
+  const hits = allOccurrences(text, textOf(text, m), ignoreCase);
   if (hits.length === 0) return null;
   const mainHit = hits.find((h) => h.anchor === lo(m)) ?? hits[0];
   return normalize(hits, mainHit);
 }
 
 /** "Skip this occurrence": drop the main selection (the last added) and select the next one instead. */
-export function skipOccurrence(text: string, sels: Sel[], main: number): Selections | null {
+export function skipOccurrence(text: string, sels: Sel[], main: number, ignoreCase = false): Selections | null {
   const m = sels[main];
-  if (m.anchor === m.head) return selectNext(text, sels, main);
+  if (m.anchor === m.head) return selectNext(text, sels, main, ignoreCase);
   const rest = sels.filter((_, i) => i !== main);
-  const hit = findNextOccurrence(text, textOf(text, m), hi(m), rest);
+  const hit = findNextOccurrence(text, textOf(text, m), hi(m), rest, ignoreCase);
   if (!hit || (hit.anchor === lo(m) && hit.head === hi(m))) return null;
   return normalize([...rest, hit], hit);
 }

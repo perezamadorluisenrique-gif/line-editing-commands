@@ -4,6 +4,10 @@ The release workflow uses the section named after the version being released
 as the release description, so every version needs one. `npm version <x.y.z>`
 renames the `Unreleased` heading below to that version.
 
+## 0.4.0
+
+- New setting **Ignore letter case** (off by default): "Select word or next occurrence", "Select all occurrences" and "Skip this occurrence" also match text written with different capital letters.
+
 ## 0.3.1
 
 - Settings: a short "More plugins" row lists other free plugins by the same author.

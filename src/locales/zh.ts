@@ -25,6 +25,9 @@ const zh: Messages = {
   'goto.label': '行号（1 到 {count}），或 行:列',
   'goto.invalid': '请输入行号，或 行:列。',
   'goto.button': '跳转',
+
+  'settings.ignoreCase.name': '忽略大小写',
+  'settings.ignoreCase.desc': '开启后，“选择单词或下一个匹配项”“选择所有匹配项”和“跳过此匹配项”也会匹配大小写不同的文本。',
 };
 
 export default zh;

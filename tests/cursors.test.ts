@@ -140,3 +140,21 @@ test('keepMain and pickMain', () => {
   assert.equal(pickMain([S(0, 2), S(5, 7)], 2), 0);
   assert.equal(pickMain([S(0, 2), S(5, 7)], 99), 1);
 });
+
+test('ignore case: next, all and skip match any letter case; off by default', () => {
+  const t = 'Cat cat CAT dog';
+  assert.equal(selectNext(t, [S(0, 3)], 0), null);
+  assert.deepEqual(texts(t, selectNext(t, [S(0, 3)], 0, true)), ['Cat', 'cat']);
+  assert.deepEqual(texts(t, selectAll(t, [S(5)], 0)), ['cat']);
+  assert.deepEqual(texts(t, selectAll(t, [S(5)], 0, true)), ['Cat', 'cat', 'CAT']);
+  assert.deepEqual(texts(t, skipOccurrence(t, [S(0, 3), S(4, 7)], 1, true)), ['Cat', 'CAT']);
+});
+
+test('ignore case: accents still matter, symbols are literal, offsets stay exact', () => {
+  const t = 'Árbol árbol arbol';
+  assert.deepEqual(allOccurrences(t, 'árbol', true), [S(0, 5), S(6, 11)]);
+  assert.deepEqual(allOccurrences('a.b aXb A.B', 'a.b', true), [S(0, 3), S(8, 11)]);
+  assert.deepEqual(allOccurrences('İİ ab AB', 'ab', true), [S(3, 5), S(6, 8)]);
+  // A match that overlaps a taken range and starts on an astral letter must not loop forever.
+  assert.equal(findNextOccurrence('𝒜𝒜', '𝒜', 0, [S(0, 4)], true), null);
+});

@@ -77,7 +77,7 @@ function applyToText(text: string, edit: Edit): string {
   return out + text.slice(at);
 }
 
-type CursorCommand = (text: string, sels: Sel[], main: number) => Selections | null;
+type CursorCommand = (text: string, sels: Sel[], main: number, ignoreCase: boolean) => Selections | null;
 
 const CURSOR_SPECS: { id: string; name: string; icon: string; run: CursorCommand }[] = [
   { id: 'select-next', name: t('command.selectNext'), icon: 'text-cursor-input', run: selectNext },
@@ -96,12 +96,12 @@ const CURSOR_SPECS: { id: string; name: string; icon: string; run: CursorCommand
 const lastMain = new WeakMap<Editor, Sel>();
 
 /** Selection-only commands: no text changes, so there is nothing to undo. */
-function runCursorCommand(editor: Editor, run: CursorCommand): void {
+function runCursorCommand(editor: Editor, run: CursorCommand, ignoreCase: boolean): void {
   const sels = selections(editor);
   const remembered = lastMain.get(editor);
   const known = remembered ? sels.findIndex((s) => s.anchor === remembered.anchor && s.head === remembered.head) : -1;
   const main = known >= 0 ? known : pickMain(sels, editor.posToOffset(editor.getCursor('head')));
-  const result = run(editor.getValue(), sels, main);
+  const result = run(editor.getValue(), sels, main, ignoreCase);
   if (!result) return;
   editor.setSelections(
     result.sels.map((s) => ({ anchor: editor.offsetToPos(s.anchor), head: editor.offsetToPos(s.head) })),
@@ -151,17 +151,38 @@ class GoToLineModal extends Modal {
   }
 }
 
-/** Settings tab: only the "More plugins" block, since this plugin has no options. */
-class MoreSettingTab extends PluginSettingTab {
+interface Settings {
+  ignoreCase: boolean;
+}
+
+const DEFAULT_SETTINGS: Settings = { ignoreCase: false };
+
+class SettingTab extends PluginSettingTab {
+  constructor(app: App, private readonly plugin: LineEditingCommandsPlugin) {
+    super(app, plugin);
+  }
+
   display(): void {
     this.containerEl.empty();
+    new Setting(this.containerEl)
+      .setName(t('settings.ignoreCase.name'))
+      .setDesc(t('settings.ignoreCase.desc'))
+      .addToggle((toggle) =>
+        toggle.setValue(this.plugin.settings.ignoreCase).onChange(async (value) => {
+          this.plugin.settings.ignoreCase = value;
+          await this.plugin.saveData(this.plugin.settings);
+        }),
+      );
     renderMore(this.containerEl, (el) => new Setting(el));
   }
 }
 
 export default class LineEditingCommandsPlugin extends Plugin {
-  onload() {
-    this.addSettingTab(new MoreSettingTab(this.app, this));
+  settings: Settings = { ...DEFAULT_SETTINGS };
+
+  async onload() {
+    this.settings = { ...DEFAULT_SETTINGS, ...((await this.loadData()) as Partial<Settings> | null) };
+    this.addSettingTab(new SettingTab(this.app, this));
     for (const spec of SPECS) {
       this.addCommand({
         id: spec.id,
@@ -180,7 +201,7 @@ export default class LineEditingCommandsPlugin extends Plugin {
         id: spec.id,
         name: spec.name,
         icon: spec.icon,
-        editorCallback: (editor) => runCursorCommand(editor, spec.run),
+        editorCallback: (editor) => runCursorCommand(editor, spec.run, this.settings.ignoreCase),
       });
     }
     this.addCommand({

@@ -25,6 +25,9 @@ const ptBR: Messages = {
   'goto.label': 'Número da linha (de 1 a {count}) ou linha:coluna',
   'goto.invalid': 'Digite um número de linha, ou linha:coluna.',
   'goto.button': 'Ir',
+
+  'settings.ignoreCase.name': 'Ignorar maiúsculas e minúsculas',
+  'settings.ignoreCase.desc': 'Quando ativado, “Selecionar a palavra ou a próxima ocorrência”, “Selecionar todas as ocorrências” e “Ignorar esta ocorrência” também encontram texto com outras maiúsculas e minúsculas.',
 };
 
 export default ptBR;

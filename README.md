@@ -20,7 +20,7 @@ Obsidian already has commands to swap a line up or down, delete a paragraph and 
 | Reverse selected lines | Reverses the order of the selected lines. |
 | Remove duplicate lines in selection | Keeps the first of each repeated line. |
 | Delete to line start / end | Deletes from the cursor to the start or end of its line. It works from the cursor position (the end of a selection that was dragged), so a selection itself is not deleted. |
-| Select word or next occurrence | With no selection, selects the word at each cursor. With a selection, adds the next place with the same text (case-sensitive, wrapping around the note) as a new selection and scrolls to it. Repeat to keep adding. |
+| Select word or next occurrence | With no selection, selects the word at each cursor. With a selection, adds the next place with the same text (wrapping around the note; letter case must match unless you turn on **Ignore letter case**) as a new selection and scrolls to it. Repeat to keep adding. |
 | Select all occurrences | Selects every occurrence of the selected text, or of the word at the cursor. |
 | Skip this occurrence and select the next | Swaps the selection you added last for the next occurrence. |
 | Add cursor above / below | Adds a cursor on the line above or below each cursor, at the same column (or at the end of a shorter line). |

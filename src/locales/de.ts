@@ -25,6 +25,9 @@ const de: Messages = {
   'goto.label': 'Zeilennummer (1 bis {count}) oder Zeile:Spalte',
   'goto.invalid': 'Gib eine Zeilennummer oder Zeile:Spalte ein.',
   'goto.button': 'Los',
+
+  'settings.ignoreCase.name': 'Groß-/Kleinschreibung ignorieren',
+  'settings.ignoreCase.desc': 'Wenn aktiviert, finden „Wort oder nächstes Vorkommen auswählen“, „Alle Vorkommen auswählen“ und „Dieses Vorkommen überspringen“ auch Text mit anderer Groß-/Kleinschreibung.',
 };
 
 export default de;
