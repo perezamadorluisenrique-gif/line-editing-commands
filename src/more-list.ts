@@ -7,5 +7,5 @@ export const PICKS: readonly MorePick[] = [
 	{ id: "list-item-callouts", name: "List Item Callouts", desc: "Colour a list item as a callout." },
 ];
 
-/** The "Pro and templates" row of the settings block, or null for none. */
-export const PRO_PAGE: string | null = null;
+/** The page of the last row of the settings block (Pro page or shop), or null for none. */
+export const PRO_PAGE: string | null = 'https://plugins.bolsterfy.com/obsidian-plugins?ref=more-line-editing-commands';

@@ -1,9 +1,9 @@
 {
   "id": "line-editing-commands",
   "name": "Line Editing Commands",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "minAppVersion": "1.1.1",
-  "description": "Duplicate, join, sort, reverse and clean up lines, insert blank lines and jump to a line number, with multi-cursor support.",
+  "description": "The line shortcuts you miss from VS Code: duplicate, sort, join and reverse lines, select the next match, and type in many places at once. Pick your own hotkeys. One undo takes any of them back.",
   "author": "Siulved54",
   "authorUrl": "https://github.com/perezamadorluisenrique-gif",
   "isDesktopOnly": false
